@@ -170,7 +170,7 @@
 (define (winner? board)
   (define n (sqrt(length board)))
   ;; both rows and cols are lists within lists, so you need ormap to hit everyone 
-  (if (ormap (lambda (x) (= (count (lambda (x) (equal? x 'X)) x) 3))
+  (if (ormap (lambda (x) (= (count (lambda (x) (equal? x 'X)) x) n))
        (get-all-rows board))
      'X
      (if (ormap (lambda (x) (= (count (lambda (x) (equal? x 'O)) x) n))
